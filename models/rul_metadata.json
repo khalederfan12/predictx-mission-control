@@ -1,0 +1,54 @@
+{
+  "model_name": "xgboost_regressor",
+  "model_version": "v1",
+  "mlflow_run_id": "10ecee597fb24076b385d4c2c79827b8",
+  "dataset_id": "FD001",
+  "data_version": "ae9e90404ec8fea1",
+  "rul_max": 125,
+  "active_sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "n_features": 286,
+  "feature_groups": [
+    "raw",
+    "rolling",
+    "roc",
+    "ema",
+    "trend"
+  ],
+  "validation_metrics": {
+    "mae": 8.4415,
+    "rmse": 12.1905,
+    "r2": 0.9144,
+    "nasa_score": 53340.26,
+    "nasa_score_mean": 2.5854
+  },
+  "test_metrics": {
+    "mae": 7.8835,
+    "rmse": 11.7649,
+    "r2": 0.818,
+    "nasa_score": 28097.53,
+    "nasa_score_mean": 2.1455
+  },
+  "test_last_100_metrics": {
+    "mae": 8.8663,
+    "rmse": 12.2905,
+    "r2": 0.9059,
+    "nasa_score": 224.69,
+    "nasa_score_mean": 2.2469
+  }
+}

@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Environment & secrets
+.env
+*.pem
+*.key
+secrets/
+
+# Raw and processed data (reproduce via scripts/download_data.py)
+data/raw/
+data/processed/
+data/external/
+*.zip
+*.tar.gz
+
+# MLflow tracking & artifacts
+mlruns/
+mlartifacts/
+mlflow_data/
+mlflow.db
+
+# Saved large model artifacts & checkpoints
+models/*.pkl
+models/*.joblib
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.bin
+!models/.gitkeep
+
+# Monitoring runtime logs (local SQLite / JSONL)
+monitoring_logs/
+db_data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.log
+tmp/
+temp/
+
+# Next.js / Vercel Web App
+web/node_modules/
+web/.next/
+web/.vercel/
+web/out/
+

@@ -1,0 +1,78 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    container_name: pdm-mlflow
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow_data:/mlflow
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: pdm-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_DIR=/app/models
+      - RAW_DIR=/app/data/raw
+      - MONITORING_LOG_PATH=/app/monitoring_logs/predictions.jsonl
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - PREDICTX_DB_URL=sqlite:////app/db_data/predictx.db
+      - CORS_ALLOW_ORIGINS=${CORS_ALLOW_ORIGINS:-http://localhost:8501,http://127.0.0.1:8501}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - COPILOT_API_KEY=${COPILOT_API_KEY:-}
+      - COPILOT_API_BASE=${COPILOT_API_BASE:-https://api.openai.com/v1}
+      - COPILOT_MODEL=${COPILOT_MODEL:-gpt-4o-mini}
+    volumes:
+      - ./models:/app/models
+      - ./data/raw:/app/data/raw:ro
+      - ./monitoring_logs:/app/monitoring_logs
+      - ./db_data:/app/db_data
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: pdm-dashboard
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+      - MONITORING_LOG_PATH=/app/monitoring_logs/predictions.jsonl
+    volumes:
+      - ./monitoring_logs:/app/monitoring_logs:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

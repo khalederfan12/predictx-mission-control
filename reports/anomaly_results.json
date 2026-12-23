@@ -1,0 +1,20 @@
+{
+  "data_version": "ae9e90404ec8fea1",
+  "champion_name": "isolation_forest",
+  "models": {
+    "isolation_forest": {
+      "threshold": 0.7056,
+      "train_near_failure_roc_auc": 0.9781,
+      "test_near_failure_roc_auc": 0.9624,
+      "test_overall_anomaly_rate": 0.0459,
+      "test_near_failure_detection_rate": 0.6988
+    },
+    "local_outlier_factor": {
+      "threshold": 0.6258,
+      "train_near_failure_roc_auc": 0.8278,
+      "test_near_failure_roc_auc": 0.651,
+      "test_overall_anomaly_rate": 0.0661,
+      "test_near_failure_detection_rate": 0.1807
+    }
+  }
+}

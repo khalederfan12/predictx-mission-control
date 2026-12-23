@@ -1,0 +1,78 @@
+{
+  "data_version": "ae9e90404ec8fea1",
+  "rul_max": 125,
+  "champion_name": "xgboost_regressor",
+  "cv_results": {
+    "ridge_regressor": {
+      "mae": 12.5557,
+      "rmse": 15.9344,
+      "r2": 0.8538,
+      "nasa_score": 86123.81,
+      "nasa_score_mean": 4.1745
+    },
+    "random_forest_regressor": {
+      "mae": 10.3591,
+      "rmse": 14.1179,
+      "r2": 0.8852,
+      "nasa_score": 80371.45,
+      "nasa_score_mean": 3.8957
+    },
+    "xgboost_regressor": {
+      "mae": 8.4415,
+      "rmse": 12.1905,
+      "r2": 0.9144,
+      "nasa_score": 53340.26,
+      "nasa_score_mean": 2.5854
+    }
+  },
+  "test_results": {
+    "ridge_regressor": {
+      "all_cycles": {
+        "mae": 11.3134,
+        "rmse": 14.9354,
+        "r2": 0.7067,
+        "nasa_score": 45049.73,
+        "nasa_score_mean": 3.44
+      },
+      "last_cycle_100_engines": {
+        "mae": 13.5371,
+        "rmse": 16.6823,
+        "r2": 0.8267,
+        "nasa_score": 433.07,
+        "nasa_score_mean": 4.3307
+      }
+    },
+    "random_forest_regressor": {
+      "all_cycles": {
+        "mae": 9.445,
+        "rmse": 13.0905,
+        "r2": 0.7747,
+        "nasa_score": 43356.75,
+        "nasa_score_mean": 3.3107
+      },
+      "last_cycle_100_engines": {
+        "mae": 9.9857,
+        "rmse": 13.2705,
+        "r2": 0.8903,
+        "nasa_score": 273.41,
+        "nasa_score_mean": 2.7341
+      }
+    },
+    "xgboost_regressor": {
+      "all_cycles": {
+        "mae": 7.8835,
+        "rmse": 11.7649,
+        "r2": 0.818,
+        "nasa_score": 28097.53,
+        "nasa_score_mean": 2.1455
+      },
+      "last_cycle_100_engines": {
+        "mae": 8.8663,
+        "rmse": 12.2905,
+        "r2": 0.9059,
+        "nasa_score": 224.69,
+        "nasa_score_mean": 2.2469
+      }
+    }
+  }
+}

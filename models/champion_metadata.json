@@ -1,0 +1,86 @@
+{
+  "model_name": "logistic_regression",
+  "model_version": "v1",
+  "mlflow_run_id": "4b8b34a34a9e47e882cbf63b5b7eb890",
+  "dataset_id": "FD001",
+  "data_version": "ae9e90404ec8fea1",
+  "failure_horizon_cycles": 30,
+  "threshold": 0.09,
+  "cost_matrix": {
+    "false_negative_cost": 10.0,
+    "false_positive_cost": 1.0,
+    "true_positive_cost": 0.0,
+    "true_negative_cost": 0.0
+  },
+  "risk_levels": {
+    "low_max": 0.3,
+    "medium_max": 0.6
+  },
+  "active_sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "n_features": 286,
+  "feature_groups": [
+    "raw",
+    "rolling",
+    "roc",
+    "ema",
+    "trend"
+  ],
+  "validation_metrics": {
+    "threshold": 0.09,
+    "precision": 0.8312634989200864,
+    "recall": 0.993225806451613,
+    "f1": 0.9050558495002939,
+    "roc_auc": 0.9982036981494532,
+    "pr_auc": 0.9903385652975721,
+    "tn": 16906,
+    "fp": 625,
+    "fn": 21,
+    "tp": 3079,
+    "total_cost": 835.0,
+    "cost_per_sample": 0.040473074499539526
+  },
+  "test_metrics": {
+    "threshold": 0.09,
+    "precision": 0.6659836065573771,
+    "recall": 0.9789156626506024,
+    "f1": 0.7926829268292683,
+    "roc_auc": 0.9984946838434906,
+    "pr_auc": 0.9502721292019467,
+    "tn": 12601,
+    "fp": 163,
+    "fn": 7,
+    "tp": 325,
+    "total_cost": 233.0,
+    "cost_per_sample": 0.017791692119731216
+  },
+  "test_last_100_metrics": {
+    "threshold": 0.09,
+    "precision": 0.8928571428571429,
+    "recall": 1.0,
+    "f1": 0.9433962264150944,
+    "roc_auc": 0.9984000000000001,
+    "pr_auc": 0.995194871794872,
+    "tn": 72,
+    "fp": 3,
+    "fn": 0,
+    "tp": 25,
+    "total_cost": 3.0,
+    "cost_per_sample": 0.03
+  }
+}

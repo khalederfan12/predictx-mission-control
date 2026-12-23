@@ -1,0 +1,33 @@
+{
+  "model_name": "isolation_forest",
+  "model_version": "v1",
+  "mlflow_run_id": "043e6afd6b5c4389992ed40628831fdf",
+  "dataset_id": "FD001",
+  "data_version": "ae9e90404ec8fea1",
+  "threshold": 0.7056,
+  "contamination": 0.05,
+  "active_sensors": [
+    "s2",
+    "s3",
+    "s4",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s17",
+    "s20",
+    "s21"
+  ],
+  "metrics": {
+    "threshold": 0.7056,
+    "train_near_failure_roc_auc": 0.9781,
+    "test_near_failure_roc_auc": 0.9624,
+    "test_overall_anomaly_rate": 0.0459,
+    "test_near_failure_detection_rate": 0.6988
+  }
+}
